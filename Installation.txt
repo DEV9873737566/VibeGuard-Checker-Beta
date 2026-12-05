@@ -1,0 +1,576 @@
+VIBEGUARD CHECKER — WINDOWS BETA 1
+BEGINNER INSTALLATION AND USER GUIDE
+============================================================
+
+Release tag: VibeGuard-Checker-Beta1
+Download page:
+https://github.com/DEV9873737566/VibeGuard-Checker-Beta/releases/tag/VibeGuard-Checker-Beta1
+
+Direct ZIP download:
+https://github.com/DEV9873737566/VibeGuard-Checker-Beta/releases/download/VibeGuard-Checker-Beta1/VibeGuard-Checker-Beta.1.zip
+
+Published ZIP asset:
+VibeGuard-Checker-Beta.1.zip
+
+SHA-256:
+6678d6e23654f2775ae143c047943cfcc236a280f315537bc65d7f1fcef76d2a
+
+IMPORTANT BETA NOTICE
+--------------------
+VibeGuard Checker Beta 1 is early beta software. It is intended for evaluation and feedback, not as a guarantee that a project is secure.
+
+The project-provided pre-beta audit summary reports 92 automated tests passed, 1 platform-specific test skipped, and 0 automated test failures. It also states that full manual desktop GUI click-through testing and dedicated installer verification were not completed. See KNOWN-LIMITATIONS.md in the documentation repository.
+
+Use a small, non-sensitive test project first. Back up important projects before using any development tool. VibeGuard is intended to inspect files; do not assume any security tool is incapable of modifying data. Check the behavior of this beta and report unexpected changes.
+
+============================================================
+1. WHAT IS VIBEGUARD CHECKER?
+============================================================
+
+VibeGuard Checker is a Windows desktop tool for developers. It scans a selected local project for security-related configuration patterns and displays findings that may deserve attention.
+
+Areas described for this beta include:
+
+- Secrets and API-key patterns
+- Environment-file configuration
+- MCP and AI-agent configuration
+- Docker configuration
+- CORS configuration
+- Authentication-related patterns
+- Database security configuration
+- Dependency-related risks and selected code patterns
+
+A finding may include a title, description, severity, file path, line reference, evidence, and remediation guidance, depending on the rule and the file being scanned.
+
+A finding is a signal to investigate. It is not automatically proof that an attacker can exploit the issue.
+
+WHAT VIBEGUARD IS NOT
+---------------------
+- It is not a complete antivirus.
+- It is not a penetration-testing platform.
+- It does not guarantee that a project is secure.
+- It does not replace a professional security review.
+- It does not automatically fix every issue.
+- A scan with zero findings does not prove that no security problem exists.
+
+============================================================
+2. BEFORE YOU START
+============================================================
+
+You need:
+
+- A Windows PC.
+- Internet access to download the release.
+- Enough free disk space for the downloaded ZIP and the extracted application. GitHub reports the ZIP at approximately 240.3 MiB; the extracted size is not stated here.
+- Permission to scan the project folder you select.
+
+The release is distributed as a ZIP asset. The repository does not independently confirm the exact files inside the ZIP. After extraction, follow the applicable launch path below.
+
+NODE.JS AND NPM
+---------------
+If the extracted package contains a ready-to-run desktop executable, Node.js and npm should not be needed just to launch that packaged application.
+
+If the package is a source/developer distribution instead, Node.js and npm may be required. Use the Node version specified by the package's own README, .nvmrc, package.json engines field, or release instructions. Do not install dependencies blindly or use a guessed version.
+
+============================================================
+3. DOWNLOAD THE OFFICIAL BETA
+============================================================
+
+1. Open the official release page:
+   https://github.com/DEV9873737566/VibeGuard-Checker-Beta/releases/tag/VibeGuard-Checker-Beta1
+
+2. Scroll to the Assets section.
+
+3. Download:
+   VibeGuard-Checker-Beta.1.zip
+
+4. Save it somewhere easy to find, such as your Downloads folder.
+
+5. Wait until the browser finishes downloading.
+
+6. Do not download an unrelated file from a mirror or an unofficial post.
+
+DIRECT DOWNLOAD:
+https://github.com/DEV9873737566/VibeGuard-Checker-Beta/releases/download/VibeGuard-Checker-Beta1/VibeGuard-Checker-Beta.1.zip
+
+============================================================
+4. VERIFY THE DOWNLOAD CHECKSUM
+============================================================
+
+A checksum helps check that the downloaded file matches the published release asset.
+
+1. Open the Windows Start menu.
+2. Type PowerShell.
+3. Open Windows PowerShell.
+4. Copy and run:
+
+   $zip = Join-Path $env:USERPROFILE 'Downloads\VibeGuard-Checker-Beta.1.zip'
+   Get-FileHash -LiteralPath $zip -Algorithm SHA256
+
+5. Compare the Hash value displayed by PowerShell with this expected value:
+
+   6678d6e23654f2775ae143c047943cfcc236a280f315537bc65d7f1fcef76d2a
+
+The values must match exactly.
+
+If PowerShell says that it cannot find the file, check your browser's download location and update the path in the command. If the checksum does not match, do not run the file. Delete that incomplete or mismatched download and download the asset again from the official release page.
+
+============================================================
+5. EXTRACT THE ZIP
+============================================================
+
+RECOMMENDED METHOD — FILE EXPLORER
+----------------------------------
+
+1. Open File Explorer.
+2. Open Downloads.
+3. Find VibeGuard-Checker-Beta.1.zip.
+4. Right-click it.
+5. Select Extract All.
+6. Choose a folder with enough free space. For example:
+   D:\Apps\VibeGuard-Checker-Beta1
+7. Select Extract.
+8. Wait for Windows to finish extracting.
+9. Open the extracted folder.
+
+Do not run an executable from inside the compressed ZIP. Always extract first.
+
+OPTIONAL METHOD — POWERSHELL
+----------------------------
+
+Use this only if you are comfortable with PowerShell. The example assumes that the ZIP is in Downloads and that the destination folder does not already contain an older installation.
+
+   $zip = Join-Path $env:USERPROFILE 'Downloads\VibeGuard-Checker-Beta.1.zip'
+   $destination = 'D:\Apps\VibeGuard-Checker-Beta1'
+   New-Item -ItemType Directory -Path $destination -Force | Out-Null
+   Expand-Archive -LiteralPath $zip -DestinationPath $destination
+
+If the destination already contains files from an earlier extraction, choose a new empty folder rather than mixing two versions.
+
+============================================================
+6. LAUNCH THE APPLICATION
+============================================================
+
+After extraction, inspect the top-level folder.
+
+PATH A — PACKAGED DESKTOP APPLICATION
+-------------------------------------
+
+If the extracted package contains the VibeGuard Checker desktop application executable:
+
+1. Find the main VibeGuard Checker application file (.exe).
+2. Use the application name and any included readme to identify the main executable.
+3. Double-click the main application executable.
+4. Wait for the desktop window to open.
+5. Keep the extracted application folder in place. Do not move or delete individual runtime files from inside it.
+
+Do not open random .exe files from subfolders. If the package contains multiple executables and it is not clear which one starts VibeGuard Checker, stop and ask through the repository's support/issue route.
+
+PATH B — SOURCE / DEVELOPER PACKAGE
+-----------------------------------
+
+Use this path only if the ZIP contains source files such as package.json and a package-lock.json, and does not provide a ready-to-run desktop executable. If the archive includes its own setup instructions, follow those first.
+
+1. Install the Node.js version required by the project. Use the official site:
+   https://nodejs.org/
+
+2. Open PowerShell.
+
+3. Change directory to the extracted project folder. Replace the example path with the real folder path:
+
+   cd 'D:\Apps\VibeGuard-Checker-Beta1'
+
+4. Confirm the expected files exist:
+
+   Get-ChildItem
+
+5. Inspect the available npm scripts:
+
+   npm run
+
+6. If package.json and package-lock.json are present, and the project instructions specify npm, install the locked dependencies:
+
+   npm ci
+
+7. Start the application only if the scripts list includes a start command:
+
+   npm start
+
+Do not run npm start if the package does not define that script. Do not replace npm ci with npm install just to get past an error. If dependency installation fails, record the exact error and report it without posting secrets.
+
+============================================================
+7. WINDOWS SECURITY WARNINGS
+============================================================
+
+Windows may display a security warning when running an application downloaded from the internet. A beta application may not have the same reputation or publisher-signing status as established commercial software.
+
+Do not blindly bypass Windows SmartScreen or antivirus warnings.
+
+Before running the application:
+- Confirm that the download came from the official GitHub release.
+- Verify the SHA-256 checksum.
+- Check that the file is the expected VibeGuard beta asset.
+- Stop if Windows identifies malware or if the file appears to have been replaced or tampered with.
+
+If you believe a warning is incorrect, report the exact warning and Windows version to the maintainer. Do not disable antivirus protection as a routine installation step.
+
+============================================================
+8. FIRST LAUNCH — GET FAMILIAR WITH THE APP
+============================================================
+
+When the desktop application opens, take a moment to inspect the available navigation and labels.
+
+The beta release description identifies these main areas:
+
+- Scan: select a local project and run a scan.
+- Findings: inspect findings returned by the scanner.
+- Reports: access generated reports and saved scan history.
+- Settings: inspect application configuration and optional AI status.
+
+The exact buttons and screen arrangement can vary by build. Follow the labels visible in your installed version. If a button described in another guide is not present, do not assume the app is broken; report the app version and a screenshot with personal information removed.
+
+============================================================
+9. YOUR FIRST SCAN — STEP BY STEP
+============================================================
+
+For your first scan, choose a small sample project that:
+- You own or have permission to inspect.
+- Does not contain production credentials or private customer data.
+- You can safely use for testing.
+
+Steps:
+
+1. Launch VibeGuard Checker.
+2. Open the Scan area.
+3. Use the folder-selection or browse control shown in the app.
+4. Select your sample project folder.
+5. Double-check that the selected path is the intended folder.
+6. Leave optional AI disabled for the first scan. This verifies the local scanning workflow independently.
+7. Start the scan using the button shown in the app.
+8. Observe the progress indicator.
+9. Wait for the scan to finish. Do not close the app while the scan is running unless you are deliberately testing cancellation.
+10. Open the Findings area when the scan completes.
+11. Select a finding to inspect its description and evidence.
+12. Note the file path and line reference, if available.
+13. Review the suggested remediation guidance.
+14. Open Reports and review the generated report formats available in this build.
+15. If the app offers export/open actions for Markdown, HTML, or PDF, test them individually.
+16. Revisit the Reports/history area and check that the scan is still listed after restarting the app.
+
+WHAT THE SEVERITIES MEAN
+------------------------
+The app may classify findings using Critical, High, Medium, and Low labels. Treat these as prioritization signals:
+
+- Critical: investigate immediately; a serious exposure or configuration risk may be present.
+- High: investigate promptly; the issue may have significant security impact.
+- Medium: review and plan a correction based on context.
+- Low: lower-priority concern or hardening recommendation.
+
+The exact severity assigned by a rule is not a proof of exploitability. Review the evidence, understand the project's architecture, and confirm whether the condition is genuinely risky.
+
+IF THE SCAN FINDS NOTHING
+-------------------------
+A zero-finding scan means that the enabled checks did not report a finding for the files they inspected. It does not prove that the project is secure. Some files may be excluded, some issue types may not be covered, and static rules can miss context-dependent problems.
+
+IF YOU SEE MANY FINDINGS
+------------------------
+Do not panic and do not apply every suggested fix automatically. Open findings one at a time, verify the file and line, and understand the impact before making changes. Keep a backup or use version control before editing the project.
+
+============================================================
+10. RUNNING A SCAN WITHOUT AN AI API KEY
+============================================================
+
+AI is optional for the core rule-based scan according to the beta release description.
+
+To test without AI:
+
+1. Open VibeGuard Checker.
+2. Leave AI disabled or unconfigured.
+3. Select a non-sensitive project folder.
+4. Run the scan.
+5. Review the findings and reports.
+
+The normal local rule-based scanning workflow should not require you to purchase an AI API plan or provide an API key.
+
+AI-generated explanations will not be available when AI is not configured. The scanner's own findings and deterministic guidance may still be available.
+
+============================================================
+11. OPTIONAL AI CONFIGURATION
+============================================================
+
+AI assistance is optional. You may use the local scanner without an API key.
+
+This release's exact provider environment-variable names and packaged-app configuration path must be taken from the matching release's configuration example or verified in-app instructions. Do not guess a variable name, model name, or .env location.
+
+SAFE CONFIGURATION PROCESS
+--------------------------
+
+1. Open the extracted VibeGuard package.
+2. Look for the configuration example supplied for this exact release, such as .env.example, and read the package's AI configuration instructions.
+3. Confirm the supported provider names and required variable names from that file.
+4. Open the official website of the provider you intend to use and create an API key through your own account.
+5. Never post the key in GitHub, chat, screenshots, bug reports, or public posts.
+6. Follow the exact configuration location documented for the packaged version. Do not put your key in the project that you plan to scan.
+7. Copy the example configuration and replace only the placeholder values. Do not change variable names unless the app documentation explicitly tells you to.
+8. Save the configuration locally.
+9. Close and restart VibeGuard if the instructions say configuration is loaded at startup.
+10. Open Settings and check whether the selected provider/model is detected.
+11. If the app provides a Test Connection action, use it and read the result.
+12. Run a small scan with AI enabled and verify that the resulting explanations correspond to the correct findings.
+
+IMPORTANT: If the ZIP does not contain an example or the correct packaged configuration location is unclear, stop and ask the maintainer before creating a .env file. Do not copy a .env file from another project or another VibeGuard version.
+
+ABOUT .ENV FILES
+----------------
+A .env file is a local text configuration file. It may contain API credentials. Treat it like a password file.
+
+- Do not commit it to Git.
+- Do not upload it to GitHub.
+- Do not attach it to an issue.
+- Do not send it to the maintainer.
+- Do not put a real key in a screenshot.
+- Do not reuse another person's API key.
+
+If a key is accidentally exposed, revoke it in the provider's dashboard and create a replacement.
+
+AI COSTS
+--------
+The AI provider may apply its own rate limits, usage quotas, or charges. VibeGuard does not control the provider's billing. Check the provider's current pricing and usage limits before enabling AI.
+
+============================================================
+12. UNDERSTANDING REPORTS AND SCAN HISTORY
+============================================================
+
+The beta release description lists Markdown (.md), HTML (.html), and PDF (.pdf) reports.
+
+Markdown:
+- A text-based report suitable for editors and version-control review.
+- Useful for copying findings into development notes.
+
+HTML:
+- A browser-readable report.
+- Useful for viewing formatted findings.
+
+PDF:
+- A portable document for reading or sharing after checking that it contains no sensitive information.
+
+Use the Reports area and its available open/reveal/export actions. Use the actual path displayed by the app rather than guessing a storage directory.
+
+Before sharing a report:
+- Read it.
+- Remove or redact secrets, private paths, internal hostnames, customer information, and proprietary code.
+- Share only the minimum information needed for feedback.
+
+The app's report-history feature is intended to let you revisit previous scans. Confirm that history persists after restarting this beta and report any missing or inaccessible entries.
+
+============================================================
+13. TROUBLESHOOTING
+============================================================
+
+A. ZIP WILL NOT DOWNLOAD
+------------------------
+- Confirm that you are using the official release link.
+- Check the browser's Downloads page.
+- Ensure the disk has enough free space.
+- Retry from the release page if the download was interrupted.
+
+B. ZIP EXTRACTION FAILS
+-----------------------
+- Check that the download completed.
+- Verify the SHA-256 checksum.
+- Make sure the destination drive has enough space.
+- Extract to a new empty folder.
+- If the hash is wrong or the archive repeatedly fails to extract, do not run it; report the issue.
+
+C. APPLICATION DOES NOT OPEN
+----------------------------
+- Confirm that extraction completed.
+- Check whether you are launching the main application executable, not a helper executable.
+- Make sure required files remain in the extracted folder.
+- Restart Windows once if a system runtime installation was just completed.
+- Record any exact error message.
+- Do not download replacement DLLs from unofficial websites.
+
+D. NO MAIN APPLICATION EXECUTABLE IS VISIBLE
+---------------------------------------------
+The archive may be a source/developer package rather than a ready-to-run package, or extraction may be incomplete.
+
+- Check the package's included readme.
+- Look for package.json and package-lock.json.
+- Follow the source/developer setup in Section 6 only if the project instructions support it.
+- If the release format is unclear, report it instead of trying random commands.
+
+E. SCAN DOES NOT START
+----------------------
+- Confirm that the selected folder still exists.
+- Check that you have permission to read it.
+- Try a small folder that you own.
+- Check whether another scan is already running.
+- Restart the app and retry once.
+- Record the exact error and the steps that caused it.
+
+F. SCAN IS SLOW OR APPEARS STUCK
+--------------------------------
+- Large projects can take longer than small projects.
+- Avoid running multiple copies of the same scan.
+- Check whether the progress indicator is still changing.
+- Do not repeatedly click Start.
+- Note the approximate project size and how long the scan ran.
+- If it repeatedly becomes unresponsive, report the case.
+
+G. ACCESS OR PERMISSION ERROR
+-----------------------------
+- Choose a folder you own or can read.
+- Close applications that may be locking files.
+- Do not run the app as Administrator unless the maintainer gives a specific reason.
+- Do not change Windows folder permissions broadly just to make a scan pass.
+
+H. AI PROVIDER NOT DETECTED
+---------------------------
+- Confirm that AI is optional and that local scanning can still run.
+- Verify the configuration file location for this exact build.
+- Verify variable names against the supplied example.
+- Confirm the file is named .env, not .env.txt, if the instructions require a .env file.
+- Restart the app if configuration is loaded at startup.
+- Never paste the API key into an issue or support message.
+
+I. HTTP 401 — AUTHENTICATION FAILED
+-----------------------------------
+The provider rejected the authentication credentials. Check that the key belongs to the selected provider and is active. Replace it locally if necessary. Never share the key to request help.
+
+J. HTTP 403 — ACCESS FORBIDDEN
+------------------------------
+The provider may not permit the requested model or action for your account. Check provider permissions and model access.
+
+K. HTTP 429 — RATE LIMIT OR QUOTA
+---------------------------------
+The provider may have rate-limited requests or the account may have reached a quota. Check the provider dashboard and retry later according to its guidance.
+
+L. HTTP 5xx OR TIMEOUT
+---------------------
+The provider may be temporarily unavailable or the network request may have timed out. Try again later. Local rule-based scanning should remain the fallback path.
+
+M. AI EXPLANATION IS MISSING OR FALLS BACK
+------------------------------------------
+A fallback explanation does not necessarily mean the local scan failed. Check the AI status shown in the app/report and resolve the provider error separately.
+
+N. REPORT DOES NOT OPEN
+----------------------
+- Confirm that the scan completed.
+- Try the report action again from the Reports area.
+- Check that the report file still exists at the location revealed by the app.
+- If only one format fails, report which format failed.
+- Do not rename or move files inside the app's data folder while the app is open.
+
+O. INSUFFICIENT DISK SPACE
+--------------------------
+- Stop new scans and report generation.
+- Free space using Windows Storage settings.
+- Do not delete unknown folders from the app's data directory.
+- Back up reports before removing old data.
+- Avoid extracting another copy of the 240 MiB ZIP to a nearly full drive.
+
+============================================================
+14. PRIVACY AND SAFE TESTING
+============================================================
+
+The core rule-based scanning process is described as local in the beta release notes.
+
+When optional AI assistance is enabled, relevant finding context may be sent to the external AI provider configured by the user. The provider processes requests under its own terms and privacy policy.
+
+Do not assume that every piece of sensitive content will always be detected or redacted. Before scanning a confidential project with AI enabled, review the privacy documentation and use a non-sensitive sample first.
+
+Never share:
+- API keys or passwords
+- Populated .env files
+- Private source code
+- Customer data
+- Unredacted scan reports containing secrets
+- Personal information
+
+Read PRIVACY.md in the repository before enabling AI.
+
+============================================================
+15. WHERE DATA AND REPORTS ARE STORED
+============================================================
+
+Use the app's own Reports, open, and reveal controls to identify the location of generated reports and history.
+
+The exact data location can depend on the packaged build and Windows user profile. This documentation does not guess a fixed AppData path.
+
+Before uninstalling or deleting the extracted folder:
+1. Open the Reports area.
+2. Identify reports you want to keep.
+3. Use the app's reveal/open actions to find them.
+4. Copy important reports to a safe backup location.
+5. Do not delete an application data folder until you have confirmed it contains no reports you need.
+
+============================================================
+16. HOW TO REPORT A BUG OR SEND FEEDBACK
+============================================================
+
+Open the repository:
+https://github.com/DEV9873737566/VibeGuard-Checker-Beta
+
+Choose Issues, then choose the Bug Report template or Feature Request template.
+
+Include:
+- VibeGuard version: Beta 1
+- Windows version
+- Whether installation and launch succeeded
+- Whether AI was enabled
+- Steps to reproduce
+- Expected result
+- Actual result
+- Exact sanitized error message
+- Whether the problem happens every time
+
+Do not attach API keys, passwords, populated .env files, private project archives, or unredacted secrets.
+
+A clear bug report is more useful than simply saying that the app is broken. Include the smallest set of details needed to reproduce the issue safely.
+
+============================================================
+17. QUICK FAQ
+============================================================
+
+Q: Do I need an AI API key?
+A: No. The core rule-based scanning mode is described as working without an API key. AI assistance is optional.
+
+Q: Does VibeGuard upload my entire project?
+A: The core rule-based scan is described as local. With AI enabled, relevant finding context may be sent to the configured external provider. Review PRIVACY.md and do not use sensitive projects until you understand the data flow.
+
+Q: Does VibeGuard automatically fix findings?
+A: Do not assume that it does. Review the actual remediation guidance and make changes yourself after verifying them.
+
+Q: Does zero findings mean my project is secure?
+A: No. Automated checks have coverage limits and can miss issues.
+
+Q: Are all findings confirmed vulnerabilities?
+A: No. Some may be false positives or context-dependent concerns.
+
+Q: Why does AI fail while the scan completes?
+A: AI is an optional provider-dependent feature. Authentication, model access, rate limits, or connectivity can fail independently of local scanning.
+
+Q: Can I share my report?
+A: Only after reviewing and redacting secrets, private paths, customer information, and proprietary details.
+
+Q: Where do I get updates?
+A: Check the GitHub Releases page:
+   https://github.com/DEV9873737566/VibeGuard-Checker-Beta/releases/tag/VibeGuard-Checker-Beta1
+
+============================================================
+18. THANK YOU FOR TESTING
+============================================================
+
+Thank you for testing VibeGuard Checker Beta 1.
+
+The most useful feedback is honest, specific, and reproducible. Please report both problems and successful workflows. Your feedback will help improve reliability, accuracy, and usability.
+
+Official repository:
+https://github.com/DEV9873737566/VibeGuard-Checker-Beta
+
+Official beta release:
+https://github.com/DEV9873737566/VibeGuard-Checker-Beta/releases/tag/VibeGuard-Checker-Beta1
+
+Direct ZIP:
+https://github.com/DEV9873737566/VibeGuard-Checker-Beta/releases/download/VibeGuard-Checker-Beta1/VibeGuard-Checker-Beta.1.zip
