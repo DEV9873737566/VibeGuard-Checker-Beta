@@ -31,11 +31,11 @@ The SHA256 value should match the value above. Do not run a file if its hash doe
 1. Download the ZIP from the official release link above.
 2. Verify its SHA-256 hash.
 3. Right-click the ZIP and choose **Extract All**. Do not run an application from inside the compressed ZIP.
-4. Open the extracted folder and follow **[Installation.txt](Installation.txt)**.
+4. Read **[Installation.txt](Installation.txt)** in this repository before installing. If a copy is present in the extracted folder, you may use that copy as well.
 5. Start with a small, non-sensitive test project.
 6. Report reproducible problems using [GitHub Issues](https://github.com/DEV9873737566/VibeGuard-Checker-Beta/issues/new/choose).
 
-The release asset is a ZIP package. Follow the included guide to determine whether the extracted package is ready to launch or requires the source/developer setup described there. Do not assume Node.js is needed for a packaged application.
+The release asset is a ZIP package. The documentation repository contains the installation guide; the binary archive's internal file list has not been independently inspected through this publishing workflow. After extraction, follow the guide's packaged-app or source/developer path based on the actual files you see. Do not assume Node.js is needed for a packaged application.
 
 ## What it does
 
