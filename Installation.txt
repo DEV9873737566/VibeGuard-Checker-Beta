@@ -7,13 +7,17 @@ Download page:
 https://github.com/DEV9873737566/VibeGuard-Checker-Beta/releases/tag/VibeGuard-Checker-Beta1
 
 Direct ZIP download:
-https://github.com/DEV9873737566/VibeGuard-Checker-Beta/releases/download/VibeGuard-Checker-Beta1/VibeGuard-Checker-Beta.1.zip
+https://github.com/DEV9873737566/VibeGuard-Checker-Beta/releases/tag/VibeGuard-Checker-Beta1
 
 Published ZIP asset:
-VibeGuard-Checker-Beta.1.zip
+VibeGuard-Checker-Beta1-Clean-Candidate.zip
 
 SHA-256:
-6678d6e23654f2775ae143c047943cfcc236a280f315537bc65d7f1fcef76d2a
+43e1d5ae11f12b3cf5957d3b189cf0150439d769f56f607994584845baa47d51
+
+IMPORTANT RELEASE STATUS — DISTRIBUTION ON HOLD
+-----------------------------------------------
+The existing published Beta 1 ZIP is the old workspace bundle and should not be downloaded or redistributed. A clean packaging candidate has been prepared, but it still bundles Electron 32.3.3, which is end-of-support. Do not distribute any candidate until Electron is upgraded and the Windows GUI workflow is re-tested.
 
 IMPORTANT BETA NOTICE
 --------------------
@@ -82,7 +86,7 @@ If the package is a source/developer distribution instead, Node.js and npm may b
 2. Scroll to the Assets section.
 
 3. Download:
-   VibeGuard-Checker-Beta.1.zip
+   VibeGuard-Checker-Beta1-Clean-Candidate.zip
 
 4. Save it somewhere easy to find, such as your Downloads folder.
 
@@ -91,7 +95,7 @@ If the package is a source/developer distribution instead, Node.js and npm may b
 6. Do not download an unrelated file from a mirror or an unofficial post.
 
 DIRECT DOWNLOAD:
-https://github.com/DEV9873737566/VibeGuard-Checker-Beta/releases/download/VibeGuard-Checker-Beta1/VibeGuard-Checker-Beta.1.zip
+https://github.com/DEV9873737566/VibeGuard-Checker-Beta/releases/tag/VibeGuard-Checker-Beta1
 
 ============================================================
 4. VERIFY THE DOWNLOAD CHECKSUM
@@ -104,12 +108,12 @@ A checksum helps check that the downloaded file matches the published release as
 3. Open Windows PowerShell.
 4. Copy and run:
 
-   $zip = Join-Path $env:USERPROFILE 'Downloads\VibeGuard-Checker-Beta.1.zip'
+   $zip = Join-Path $env:USERPROFILE 'Downloads\VibeGuard-Checker-Beta1-Clean-Candidate.zip'
    Get-FileHash -LiteralPath $zip -Algorithm SHA256
 
 5. Compare the Hash value displayed by PowerShell with this expected value:
 
-   6678d6e23654f2775ae143c047943cfcc236a280f315537bc65d7f1fcef76d2a
+   43e1d5ae11f12b3cf5957d3b189cf0150439d769f56f607994584845baa47d51
 
 The values must match exactly.
 
@@ -124,7 +128,7 @@ RECOMMENDED METHOD — FILE EXPLORER
 
 1. Open File Explorer.
 2. Open Downloads.
-3. Find VibeGuard-Checker-Beta.1.zip.
+3. Find VibeGuard-Checker-Beta1-Clean-Candidate.zip.
 4. Right-click it.
 5. Select Extract All.
 6. Choose a folder with enough free space. For example:
@@ -140,7 +144,7 @@ OPTIONAL METHOD — POWERSHELL
 
 Use this only if you are comfortable with PowerShell. The example assumes that the ZIP is in Downloads and that the destination folder does not already contain an older installation.
 
-   $zip = Join-Path $env:USERPROFILE 'Downloads\VibeGuard-Checker-Beta.1.zip'
+   $zip = Join-Path $env:USERPROFILE 'Downloads\VibeGuard-Checker-Beta1-Clean-Candidate.zip'
    $destination = 'D:\Apps\VibeGuard-Checker-Beta1'
    New-Item -ItemType Directory -Path $destination -Force | Out-Null
    Expand-Archive -LiteralPath $zip -DestinationPath $destination
@@ -158,11 +162,11 @@ PATH A — PACKAGED DESKTOP APPLICATION
 
 If the extracted package contains the VibeGuard Checker desktop application executable:
 
-1. Find the main VibeGuard Checker application file (.exe).
-2. Use the application name and any included readme to identify the main executable.
-3. Double-click the main application executable.
-4. Wait for the desktop window to open.
-5. Keep the extracted application folder in place. Do not move or delete individual runtime files from inside it.
+1. Find and double-click `Launch VibeGuard Checker.bat` in the extracted app folder.
+2. The batch file launches the bundled Windows Electron runtime with the app folder.
+3. Node.js and npm are not required for this normal desktop launch.
+4. Keep the extracted folder in a location your Windows account can write to; this beta stores settings and scan history beside the app.
+5. Do not launch `electron.exe` directly or move individual runtime files.
 
 Do not open random .exe files from subfolders. If the package contains multiple executables and it is not clear which one starts VibeGuard Checker, stop and ask through the repository's support/issue route.
 
@@ -573,4 +577,4 @@ Official beta release:
 https://github.com/DEV9873737566/VibeGuard-Checker-Beta/releases/tag/VibeGuard-Checker-Beta1
 
 Direct ZIP:
-https://github.com/DEV9873737566/VibeGuard-Checker-Beta/releases/download/VibeGuard-Checker-Beta1/VibeGuard-Checker-Beta.1.zip
+https://github.com/DEV9873737566/VibeGuard-Checker-Beta/releases/tag/VibeGuard-Checker-Beta1
