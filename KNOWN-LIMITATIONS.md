@@ -2,84 +2,105 @@
 
 Last reviewed: 5 December 2026
 
-## Release decision
+## Release and archive status
 
-**Status: NOT READY FOR PUBLIC DISTRIBUTION.**
+**Status: EXISTING BETA 1 ASSET RETAINED; NOT RECOMMENDED FOR GENERAL PUBLIC REDISTRIBUTION.**
 
-A clean packaging candidate has been prepared, but the current application bundle still uses Electron 32.3.3. Electron 32.x is end-of-support. The Windows GUI workflow has also not been manually verified in this review environment.
+The currently published release asset is:
 
-The prior pre-beta audit gave a limited/closed-beta verdict. This additional ZIP review found a release blocker that was not reflected in that earlier summary.
+- Filename: \`VibeGuard-Checker-Beta.1.zip\`
+- Size: 252,067,469 bytes (about 240.39 MiB)
+- SHA-256: \`6678d6e23654f2775ae143c047943cfcc236a280f315537bc65d7f1fcef76d2a\`
 
-## Confirmed release blocker: Electron 32.3.3
+The uploaded archive reviewed for this update matches the existing GitHub Release asset's size and digest. The binary asset was not replaced or deleted.
 
-The root `package.json` declares Electron `^32.3.3`, and the bundled Windows runtime is Electron `32.3.3`.
+## Confirmed packaging and privacy limitations
 
-Electron's official release schedule marks 32.x as end-of-life. Electron's support policy covers only the latest three stable major releases. On 5 December 2026, the official stable release listing shows Electron 45.6.1 as the latest stable version.
+The ZIP is a full \`VibeGuard-Local-Testing\` workspace export, not an app-only release package. It contains 2,276 archive entries and expands to 449,986,218 bytes (about 429.14 MiB).
 
-References:
-- https://releases.electronjs.org/schedule
+The archive contains:
+- Extracted app folder with bundled dependencies.
+- A second nested ZIP at \`source/VibeGuard-Checker-Fixed.zip\`.
+- Electron app-data/cache (37 files).
+- Temporary Node compile cache (401 files).
+- npm cache (12 files).
+- Logs (2 files).
+- A root setup report and internal audit/QA documentation.
+- An app-local \`.env\` whose Groq key is a placeholder, not a working credential.
+- \`.vibeguard-data/history.json\` with five prior scan records, project names, absolute Windows paths, timestamps, scan summaries, and report paths.
+
+The captured history and setup notes expose local workspace metadata. Since the repository and release are public, treat that metadata as disclosed. Do not redistribute this exact archive to general testers or use it where the recorded project names and local paths are confidential.
+
+A targeted review did not identify a usable key in the app-local \`.env\`. This is not a guarantee that every byte of the archive is free of sensitive information.
+
+See [ARCHIVE-CONTENTS.md](ARCHIVE-CONTENTS.md) for the full inventory and [PRIVACY.md](PRIVACY.md) for handling advice.
+
+## Confirmed runtime support blocker: Electron 32.3.3
+
+The app package declares Electron \`^32.3.3\`, and the installed bundled runtime is \`32.3.3\`.
+
+Electron 32.x reached end-of-support on **3 March 2025**. Electron's support policy covers only the latest three stable major releases.
+
+Official references:
 - https://www.electronjs.org/blog/electron-35-0
+- https://releases.electronjs.org/schedule
 - https://www.electronjs.org/docs/latest/tutorial/electron-timelines
-- https://releases.electronjs.org/?channel=stable
 
-**Required before public beta distribution:**
-1. Upgrade to a currently supported stable Electron release.
-2. Regenerate the lockfile and the Windows Electron runtime using the supported build environment.
-3. Run all automated tests and typecheck again.
-4. Test the Windows launcher on Windows 10/11.
-5. Manually test launch, folder selection, no-AI scan, findings, Markdown/HTML/PDF exports, app restart, and history persistence.
-6. Retest optional AI configuration with a valid key kept locally.
-7. Rebuild and re-checksum the ZIP.
+The runtime should be upgraded and the Windows package rebuilt before this app is described as a current, supported public beta.
 
-The npm registry query for the current Electron release timed out in this review environment. No major-version upgrade was attempted without the ability to obtain and validate the Windows runtime.
+## Actual package and launch instructions
 
-## Testing completed in this review
+- Product name: VibeGuard Checker
+- App version: 1.0.0-beta
+- Core package version: 0.1.3-beta.2
+- Node engine declared by package: >=18
+- Electron package range: ^32.3.3
+- Installed Electron runtime: 32.3.3
+- The archive's app folder is \`VibeGuard-Local-Testing/app/VibeGuard-Checker\`.
+- The \`start\` script runs \`electron .\`.
+- The archive contains bundled \`node_modules\`; no first-run \`npm install\` is documented.
+- The archive does not contain the later \`Launch VibeGuard Checker.bat\` file.
+- No dedicated installer is included.
 
-| Check | Result |
-|---|---|
-| Existing automated suite | 92 passed, 1 skipped, 0 failed |
-| TypeScript typecheck | Passed |
-| Core build | Passed as part of `npm test` |
-| CLI no-AI smoke scan | Passed: 3 files, 4 rule runs |
-| ZIP integrity | Passed |
-| Path traversal / symlink checks | None found in candidate |
+## Testing evidence
 
-The skipped test is the platform-specific junction/symlink test; the environment did not permit junction creation.
+The archived audit report records:
+- Automated suite: 92 passed, 1 skipped, 0 failed.
+- TypeScript typecheck: passed.
+- Core build: passed.
+- CLI sample scan: passed.
+- A mocked Electron IPC/configuration harness passed.
 
-## Tests not completed
+The archived setup report separately records a successful Windows Electron launch and no-AI startup check.
 
-- Windows GUI launch and manual click-through
-- Dedicated installer verification
-- Live Groq/API request
-- Online dependency advisory audit (offline audit is not treated as authoritative)
+## Tests and workflows not established
 
-## Packaging correction
+- Full manual GUI click-through covering every scan, findings, report export, restart, and history interaction.
+- Live Groq/API request or inference with a valid key.
+- Dedicated installer verification.
+- Public-release suitability of the end-of-support Electron runtime.
+- A clean, user-data-free distribution package.
 
-The originally uploaded `v1v.zip` was a full `VibeGuard-Local-Testing` workspace archive. It contained an inner ZIP, extracted app, local Electron user-data/cache, npm cache, temporary files, logs, and scan history.
-
-The clean candidate:
-- Contains the application folder only.
-- Includes `Installation.txt` and a one-click Windows launcher.
-- Excludes the root `.env`, local scan history, app-data caches, npm cache, logs, temporary files, nested ZIP, and internal audit artifacts.
-- Has a verified ZIP structure with no path traversal entries or symlinks.
-
-Candidate:
-- Filename: `VibeGuard-Checker-Beta1-Clean-Candidate.zip`
-- SHA-256: `43e1d5ae11f12b3cf5957d3b189cf0150439d769f56f607994584845baa47d51`
-- Size: 124,467,071 bytes (118.69 MiB)
-
-The candidate is for maintainer review only while the Electron blocker remains.
+The one skipped automated test was platform-specific junction/symlink fixture coverage.
 
 ## Functional limitations
 
-- Automated scanning can produce false positives.
-- Some issues may be missed because static rules have coverage limits.
-- AI explanations may be incomplete or incorrect.
-- Provider usage may have separate terms, quotas, and costs.
-- The app-local `.env` file is plaintext on disk.
-- Reports may include file paths and finding evidence; review and redact before sharing.
+- Automated checks can produce false positives or miss issues.
+- AI explanations can be incomplete or incorrect.
+- Provider usage can have separate terms, quotas, rate limits, and costs.
+- App-local \`.env\` values are plaintext on disk.
+- Reports may contain file paths, finding evidence, and snippets.
 - A clean scan is not a security certification.
 
-## Product scope
+## Required before a future public beta
 
-VibeGuard Checker is a developer-focused security configuration auditing assistant. It is not an antivirus, penetration-testing suite, automatic remediation engine, or guarantee of application security.
+1. Remove captured user/workspace data, history, caches, logs, temp files, and internal reports from the release package.
+2. Ensure no populated credential file is included.
+3. Upgrade Electron to a currently supported stable major release.
+4. Regenerate and verify the Windows runtime and lockfile.
+5. Repeat automated tests and typecheck.
+6. Test launch and the full scan/report/history workflow on Windows 10/11.
+7. Test AI only with a valid locally stored key; do not put credentials in the archive.
+8. Build a clean ZIP, calculate a new SHA-256, and update the release asset and documentation together.
+
+Until then, the existing asset is retained as a legacy testing snapshot, not approved for general distribution.
