@@ -1,6 +1,16 @@
 # Changelog
 
-All notable changes to the publicly distributed beta package will be recorded here.
+All notable changes to the beta distribution and documentation are recorded here.
+
+## 2026-12-05 — Clean packaging candidate (not a public release)
+
+- Reviewed the uploaded `v1v.zip` and found it was a full test workspace bundle rather than an app-only distribution ZIP.
+- Prepared `VibeGuard-Checker-Beta1-Clean-Candidate.zip` from the verified application folder.
+- Excluded local `.env`, scan history, Electron user-data/cache, npm cache, temporary files, logs, nested ZIP, internal QA/audit reports, and generated QA fixtures.
+- Added a one-click Windows launcher and corrected installation guidance.
+- Added a clear plaintext-on-disk warning for app-local `.env` credentials.
+- Automated suite: 92 passed, 1 skipped, 0 failed; typecheck and CLI smoke scan passed.
+- **Not approved for public distribution:** the package still bundles Electron 32.3.3, which is end-of-support; Windows GUI click-through is still unverified.
 
 ## VibeGuard Checker Beta 1 — 2026-12-05
 
@@ -14,13 +24,4 @@ First published Windows beta pre-release.
 - Markdown, HTML, and PDF report formats.
 - Local scan history.
 
-### Quality status disclosed by the maintainer
-The supplied pre-beta audit summary reports 92 automated tests passed, 1 platform-specific test skipped, 0 failures, and passing typecheck/build/Electron launch checks.
-
-### Known gaps at release
-- Full manual Electron GUI click-through not completed.
-- Dedicated installer verification not completed.
-- Additional real-world Windows testing required.
-- Label clarity and a missing .gitignore entry were listed as lower-priority follow-ups.
-
-See [KNOWN-LIMITATIONS.md](KNOWN-LIMITATIONS.md) for the full beta caveats.
+See [KNOWN-LIMITATIONS.md](KNOWN-LIMITATIONS.md) and [RELEASE-STATUS.md](RELEASE-STATUS.md) before using or distributing any package.
