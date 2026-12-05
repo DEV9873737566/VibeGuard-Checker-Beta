@@ -1,24 +1,29 @@
 # Beta Tester Feedback Guide
 
-Thank you for testing VibeGuard Checker Beta 1. The goal is to learn whether the app works reliably on real Windows systems and whether its findings and reports are useful.
+Thank you for taking an interest in VibeGuard Checker Beta 1.
 
-## Suggested test sequence
+**Important:** the currently published ZIP is a retained local-testing workspace archive, not a clean distribution package. It contains captured scan history and local workspace paths, and it bundles Electron 32.3.3, which is end-of-support. It is not recommended for general public testing or redistribution. Read [ARCHIVE-CONTENTS.md](ARCHIVE-CONTENTS.md) and [KNOWN-LIMITATIONS.md](KNOWN-LIMITATIONS.md) first.
 
-1. Download the official ZIP and verify its SHA-256 checksum.
-2. Extract it and follow Installation.txt.
-3. Record whether first launch succeeds without developer help.
-4. Select a small, non-sensitive project you own or are allowed to test.
-5. Run a scan with AI disabled.
-6. Review several findings and note whether the file/line evidence makes sense.
-7. Export/open each report format offered by the app.
-8. Restart the app and check report history.
-9. Only after reading PRIVACY.md, optionally test AI using non-sensitive sample data.
-10. Report bugs using the Bug Report issue template.
+## Suggested controlled-test sequence
+
+Only proceed when you understand the archive warning and are using a non-sensitive test environment.
+
+1. Download the official Beta 1 asset only if you are authorized to use this legacy testing snapshot.
+2. Verify its SHA-256 checksum against SHA256SUMS.txt.
+3. Extract it and follow Installation.txt.
+4. Record whether first launch succeeds.
+5. Select a small, non-sensitive project you own or are allowed to test.
+6. Run a scan with AI disabled.
+7. Review several findings and note whether the file/line evidence makes sense.
+8. Export/open each report format offered by the app.
+9. Restart the app and check report history.
+10. Do not enable AI on confidential projects. Review PRIVACY.md before any optional AI test.
+11. Report issues using the Bug Report issue template.
 
 ## Feedback questions
 
 - Windows version/build:
-- Did download and checksum verification work?
+- Did checksum verification work?
 - Did extraction complete?
 - Did the app launch?
 - Did the first scan complete?
@@ -34,4 +39,4 @@ Thank you for testing VibeGuard Checker Beta 1. The goal is to learn whether the
 
 ## Please protect your data
 
-Never send API keys, passwords, populated .env files, private project archives, customer data, or unredacted scan reports. Share only sanitized error messages and the minimum details needed to reproduce a problem.
+Never send API keys, passwords, populated .env files, private project archives, customer data, personal paths, or unredacted scan reports. Share only sanitized error messages and the minimum details needed to reproduce a problem.
