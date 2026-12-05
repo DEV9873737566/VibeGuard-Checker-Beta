@@ -37,6 +37,16 @@ The SHA256 value should match the value above. Do not run a file if its hash doe
 
 The release asset is a ZIP package. The documentation repository contains the installation guide; the binary archive's internal file list has not been independently inspected through this publishing workflow. After extraction, follow the guide's packaged-app or source/developer path based on the actual files you see. Do not assume Node.js is needed for a packaged application.
 
+## Screenshots
+
+The following screenshots were attached to the Beta 1 release.
+
+![VibeGuard Checker beta screenshot — scan workspace](https://github.com/user-attachments/assets/0a985239-02aa-4816-ada8-1d39bab71e25)
+
+![VibeGuard Checker beta screenshot — findings workspace](https://github.com/user-attachments/assets/0018f1db-2a33-4109-94f7-210896c850c9)
+
+![VibeGuard Checker beta screenshot — report or settings view](https://github.com/user-attachments/assets/9823cd9b-e5d9-4e78-b55c-7f2446c33a34)
+
 ## What it does
 
 The beta is designed to help inspect project configuration and code patterns in areas such as:
