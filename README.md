@@ -41,11 +41,11 @@ The release asset is a ZIP package. The documentation repository contains the in
 
 The following screenshots were attached to the Beta 1 release.
 
-![VibeGuard Checker beta screenshot — scan workspace](https://github.com/user-attachments/assets/0a985239-02aa-4816-ada8-1d39bab71e25)
+![VibeGuard Checker Beta 1 screenshot 1](https://github.com/user-attachments/assets/0a985239-02aa-4816-ada8-1d39bab71e25)
 
-![VibeGuard Checker beta screenshot — findings workspace](https://github.com/user-attachments/assets/0018f1db-2a33-4109-94f7-210896c850c9)
+![VibeGuard Checker Beta 1 screenshot 2](https://github.com/user-attachments/assets/0018f1db-2a33-4109-94f7-210896c850c9)
 
-![VibeGuard Checker beta screenshot — report or settings view](https://github.com/user-attachments/assets/9823cd9b-e5d9-4e78-b55c-7f2446c33a34)
+![VibeGuard Checker Beta 1 screenshot 3](https://github.com/user-attachments/assets/9823cd9b-e5d9-4e78-b55c-7f2446c33a34)
 
 ## What it does
 
