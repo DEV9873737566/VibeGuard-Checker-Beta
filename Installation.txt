@@ -19,6 +19,10 @@ IMPORTANT RELEASE STATUS — DISTRIBUTION ON HOLD
 -----------------------------------------------
 The existing published Beta 1 ZIP is the old workspace bundle and should not be downloaded or redistributed. A clean packaging candidate has been prepared, but it still bundles Electron 32.3.3, which is end-of-support. Do not distribute any candidate until Electron is upgraded and the Windows GUI workflow is re-tested.
 
+IMPORTANT CREDENTIAL STORAGE NOTICE
+-----------------------------------
+The app-local .env file stores API keys as plaintext on disk in this beta. The key is not encrypted merely because the Electron main process reads it. Never commit, upload, screenshot, or share a populated .env file. The published package must contain .env.example only; create your own private .env locally if you enable AI.
+
 IMPORTANT BETA NOTICE
 --------------------
 VibeGuard Checker Beta 1 is early beta software. It is intended for evaluation and feedback, not as a guarantee that a project is secure.
