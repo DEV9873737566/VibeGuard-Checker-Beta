@@ -1,61 +1,59 @@
-# Release Status — VibeGuard Checker Beta 1
+# Release Status — VibeGuard Checker
 
-**Decision: EXISTING BETA 1 ASSET RETAINED; NOT APPROVED FOR GENERAL PUBLIC REDISTRIBUTION.**
+Last reviewed: 22 December 2026
 
-The maintainer requested that the already-published Beta 1 ZIP remain in place. This update does not delete, replace, rename, or upload any binary release asset.
+## Current release: 0.1.0-beta.4
 
-## Current published asset
+**Decision: FROZEN RELEASE CANDIDATE; CONTROLLED BETA DISTRIBUTION READY; UNRESTRICTED PUBLIC RELEASE NOT READY.**
 
-- Release: [VibeGuard Checker Beta 1](https://github.com/DEV9873737566/VibeGuard-Checker-Beta/releases/tag/VibeGuard-Checker-Beta1)
-- Filename: \`VibeGuard-Checker-Beta.1.zip\`
-- Size: 252,067,469 bytes (about 240.39 MiB)
-- SHA-256: \`6678d6e23654f2775ae143c047943cfcc236a280f315537bc65d7f1fcef76d2a\`
-- Binary status: existing asset retained unchanged.
+Beta 4 engineering and reported Windows release acceptance are complete. The source and release binaries are frozen. The installer, portable executable and application executable are currently **NotSigned**.
 
-The archive's size and digest match the file reviewed for this documentation update.
+### Beta 4 artifacts
 
-## Why the archive is not recommended for general distribution
+| Artifact | Filename | Size | SHA-256 | Authenticode |
+|---|---|---:|---|---|
+| Source ZIP | `VibeGuard-Checker-Source-0.1.0-beta.4-Final.zip` | 9,996,107 bytes | `53F7B3FAFF2A25ABFA4AF70E785E0FB9441258676748F3506E098796B89C3EC7` | N/A |
+| Windows installer | `VibeGuard Checker Setup 0.1.0-beta.4.exe` | 177,741,913 bytes | `93AAE8D567CFB508BEF96906078BC828A280182B00DE052C43CA87282C361CBE` | NotSigned |
+| Single-file portable | `VibeGuard-Checker-0.1.0-beta.4-Portable.exe` | 177,488,433 bytes | `29E8D0BC0BE367DD56DEBD3FC15F81E13569E7E741BD7BCCD641089E825E06E3` | NotSigned |
+| Unpacked application | `VibeGuard Checker.exe` | 250,932,224 bytes | `B087372EA25384E496D36B608B6FA51FF408D58A0DDD4D0622A66269AE16EB3A` | NotSigned |
 
-The ZIP is a complete local-testing workspace, not an app-only release package. It includes:
-- The extracted application with bundled dependencies.
-- A nested copy of the app ZIP.
-- Electron user-data/cache, npm cache, temporary compile-cache files, and logs.
-- An app-local \`.env\` with a placeholder Groq credential.
-- Five saved scan-history records containing project names, absolute Windows paths, timestamps, scan summaries, and report paths.
-- Setup and internal QA/audit notes containing local environment information.
+The source ZIP and handoff archive are source/evidence packages. They are not the Windows installer.
 
-The repository and release are public. Treat the embedded local workspace metadata as disclosed. The asset is being kept in place at the maintainer's request, but it should not be redistributed to other testers or used where this metadata is confidential.
+### Verification recorded for Beta 4
 
-See [ARCHIVE-CONTENTS.md](ARCHIVE-CONTENTS.md).
+- Automated suite: 102 tests, 0 failures, 2 skipped in the non-elevated freeze session; the operator separately reported the elevated symlink run as 18 PASS / 0 FAIL / 0 BLOCKED.
+- `npm run check`: passed.
+- `npm audit`: 0 vulnerabilities in the recorded freeze run.
+- NVIDIA SkillSpector upstream: 638/638 files preserved.
+- Source manifest: 758/758 verified.
+- NSIS installation acceptance: 16/16 items passed, including custom-path install, launch, bundled-engine health, two controlled scans, report persistence, uninstall, reinstall and Beta 3-to-Beta 4 install-over upgrade.
+- Portable behavior and data isolation were tested.
+- The release source and binaries were frozen; no rebuild was needed because the shipped tree matched the verified source package.
 
-## Runtime blocker
+Read the final release evidence and known limitations before distributing the beta.
 
-The app bundles Electron 32.3.3. Electron 32.x reached end-of-support on 3 March 2025. The application should move to a currently supported stable Electron release before a future public beta.
+## Distribution decision
 
-References:
-- https://www.electronjs.org/blog/electron-35-0
-- https://releases.electronjs.org/schedule
-- https://www.electronjs.org/docs/latest/tutorial/electron-timelines
+### Controlled beta
 
-## Verification scope
+Controlled beta distribution is ready for selected testers using the exact installer artifact and hash listed above. The unsigned status must be disclosed before a tester downloads anything. Do not ask testers to turn off SmartScreen, Defender, UAC or other Windows protections. A tester who is uncomfortable with the warning should stop.
 
-- Automated suite: 92 passed, 1 skipped, 0 failed.
-- TypeScript typecheck and core build: passed.
-- CLI no-AI smoke scan: passed.
-- Archived Windows setup report: records a successful Electron launch/no-AI startup.
-- Full manual GUI workflow: not established by the audit report.
-- Live AI provider request: not performed with a valid key.
-- Dedicated installer: not included.
+### Unrestricted public release
 
-## Future public release requirements
+**Not ready.** A publisher-owned code-signing certificate and signed, timestamped binaries are still required. After signing, calculate new SHA-256 values, verify Authenticode and RFC 3161 timestamping, and repeat the release freeze checks. The unsigned hashes above must not be reused for a signed binary.
 
-1. Create a clean app-only archive with no captured user history, local paths, caches, logs, or setup artifacts.
-2. Verify that no populated credentials are included.
-3. Upgrade Electron and rebuild the Windows runtime.
-4. Repeat automated tests and Windows manual workflow tests.
-5. Generate and verify the new ZIP checksum.
-6. Upload the replacement asset and update release notes and installation instructions together.
+## Legacy Beta 1 release
 
-## Scope of this documentation update
+The old [Beta 1 release](https://github.com/DEV9873737566/VibeGuard-Checker-Beta/releases/tag/VibeGuard-Checker-Beta1) remains unchanged for historical reference. Its public ZIP is a local-testing workspace snapshot containing captured local metadata and Electron 32.3.3, which is end-of-support. It is **not** the current download and should not be redistributed to testers.
 
-Repository documentation and checksum information are being reconciled with the existing ZIP. The GitHub Release binary asset and its attached images have not been modified.
+## Before any public launch
+
+1. Obtain publisher-owned signing credentials through an authorised adult/publisher.
+2. Sign the installer, portable executable and application executable using the documented publisher workflow.
+3. Verify signatures and trusted RFC 3161 timestamps with Windows Authenticode tools.
+4. Recalculate and publish new hashes.
+5. Re-run the release integrity and Windows smoke tests on the signed artifacts.
+6. Have the privacy notice, beta terms, support contact and public download page reviewed.
+7. Publish a new prerelease only after the above gates pass.
+
+No binary signing is claimed by this repository update.

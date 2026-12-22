@@ -1,117 +1,91 @@
-# VibeGuard Checker — Windows Beta 1
+# VibeGuard Checker
 
-VibeGuard Checker is a developer-focused, local-first security configuration auditing tool. It helps developers inspect project files for potentially risky security configuration patterns and review findings with evidence and remediation guidance.
+**A Windows desktop security-configuration auditor for supported AI-agent skill folders and MCP Registry reports.**
 
-> **Archive notice: the existing Beta 1 ZIP is being retained unchanged, but it is a legacy local-testing workspace bundle — not a clean installer or a recommended general-public download.** Read [Archive Contents and Safety Notes](ARCHIVE-CONTENTS.md) before downloading or opening it.
+[Release status](RELEASE-STATUS.md) · [Beta 4 notes](BETA4-RELEASE-NOTES.md) · [Installation](Installation.txt) · [Known limitations](KNOWN-LIMITATIONS.md) · [Privacy](PRIVACY.md) · [Security](SECURITY.md) · [Feedback](BETA-FEEDBACK.md)
 
-## Existing Beta 1 download
+> **Current status: Beta 4 is frozen and available for controlled beta distribution only. The Windows binaries are unsigned. Public self-service downloads are not open yet.**
 
-The current GitHub Release asset is unchanged:
+## What is VibeGuard?
 
-- **Asset:** [VibeGuard-Checker-Beta.1.zip](https://github.com/DEV9873737566/VibeGuard-Checker-Beta/releases/download/VibeGuard-Checker-Beta1/VibeGuard-Checker-Beta.1.zip)
-- **Release page:** [VibeGuard Checker Beta 1](https://github.com/DEV9873737566/VibeGuard-Checker-Beta/releases/tag/VibeGuard-Checker-Beta1)
-- **Size:** 252,067,469 bytes (about 240.39 MiB)
-- **SHA-256:** \`6678d6e23654f2775ae143c047943cfcc236a280f315537bc65d7f1fcef76d2a\`
+VibeGuard Checker helps developers inspect supported AI-agent skill inputs and MCP Registry JSON reports for security-related configuration risks. It presents findings, evidence, severity, scan coverage and report output so developers can investigate potential issues.
 
-The hash above was checked against the uploaded archive and the GitHub Release asset digest. The archive contains a single top-level folder named \`VibeGuard-Local-Testing\`.
+The static/rule-based scan path works locally and does not require an AI provider key. Optional provider-assisted explanations can send selected finding context to the provider configured by the user.
 
-### Important privacy and packaging warning
+VibeGuard is an independent project. It is not an NVIDIA product. The application integrates the NVIDIA SkillSpector engine and preserves its upstream notices.
 
-This asset is a complete testing-workspace export, not just the application. It contains the app, a second nested ZIP, app data/cache, npm cache, temporary compile-cache files, logs, setup/audit notes, a placeholder-only app-local \`.env\`, and saved scan-history metadata.
+## Current release
 
-The saved scan history contains project names, absolute Windows folder paths, timestamps, scan summaries, and report paths. The setup notes also contain machine-specific paths. No usable API key was identified in the app-local \`.env\` during the targeted review, but that does not make the archive suitable for public redistribution.
+| Item | Beta 4 |
+|---|---|
+| Version | `0.1.0-beta.4` |
+| Status | Frozen release candidate; controlled beta only |
+| Electron | `45.8.2` |
+| Windows installer | `VibeGuard Checker Setup 0.1.0-beta.4.exe` |
+| Installer size | 177,741,913 bytes (about 169.53 MiB) |
+| Installer SHA-256 | `93AAE8D567CFB508BEF96906078BC828A280182B00DE052C43CA87282C361CBE` |
+| Authenticode | **NotSigned** |
+| Public download | **Closed pending publisher code signing** |
 
-Because this repository and its release are public, treat the archive's embedded local metadata as disclosed. Do not redistribute it to other testers or use it where those paths and project names are confidential. The existing asset has deliberately not been deleted or replaced in this update.
+The Beta 4 installer is not attached to a public release yet. Approved testers should use only the installer shared through the controlled beta process and verify its SHA-256 before running it. Do not disable SmartScreen, Defender or other Windows protections.
 
-## What it checks
+See [Beta 4 release notes](BETA4-RELEASE-NOTES.md), [installation notes](Installation.txt) and [release status](RELEASE-STATUS.md).
 
-The beta is designed to inspect project configuration and selected code patterns in areas such as:
+## Main capabilities
 
-- Exposed-secret and API-key patterns
-- Environment-file configuration
-- MCP and AI-agent configuration
-- Docker configuration
-- CORS configuration
-- Authentication-related patterns
-- Database security configuration
-- Dependency-related risks and selected code patterns
+- Supported AI-agent skill-folder scanning.
+- MCP Registry JSON report inspection.
+- Findings with severity, evidence and location details where available.
+- Grouping, search, filtering and scan history.
+- JSON/Markdown reporting where supported by the installed build.
+- Optional AI-assisted explanations; static scanning does not require a provider key.
+- Local-first processing for the static-only scan path.
 
-Findings are indicators for investigation, not proof that an issue is exploitable.
+Capabilities depend on the selected input type and scan mode. VibeGuard is not a general-purpose antivirus or a guarantee that a project is secure.
 
-## Application location and launch
+## Verification summary
 
-After extracting the outer ZIP, the application folder is:
+The frozen Beta 4 release record reports:
 
-\`VibeGuard-Local-Testing/app/VibeGuard-Checker\`
+- Automated suite: 102 tests, 0 failures; 2 platform-dependent tests were skipped in the non-elevated run and separately exercised in the operator's elevated run.
+- Elevated symbolic-link / reparse-point checks: 18 passed, 0 failed, 0 blocked (operator-run evidence).
+- NSIS installer acceptance: 16/16 items passed, including install, launch, controlled scans, uninstall, reinstall and Beta 3-to-Beta 4 upgrade.
+- Dependency audit: 0 vulnerabilities in the recorded freeze run.
+- NVIDIA upstream source: 638/638 files preserved.
+- Source manifest: 758/758 files verified.
 
-The included package has its dependencies in \`node_modules\`. Its \`package.json\` defines \`npm start\` as \`electron .\` and requires Node.js 18 or later.
+These are release-specific test results, not a security certification. See the detailed reports in the maintainer's release evidence package.
 
-For the exact D-drive example, extract the archive so the top-level folder is:
+## Download access
 
-\`D:\VibeGuard-Local-Testing\`
+**Public download is currently closed.** The Beta 4 installer is unsigned, so Windows may display an unknown-publisher / SmartScreen warning. A matching SHA-256 confirms that a downloaded file matches the published release record; it does not prove that software is malware-free or bug-free.
 
-Then open PowerShell and run:
-
-\`\`\`powershell
-cd "D:\VibeGuard-Local-Testing\app\VibeGuard-Checker"
-npm start
-\`\`\`
-
-The current archive does **not** contain the later clean-candidate batch launcher. Do not follow instructions that refer to \`Launch VibeGuard Checker.bat\` for this asset. See [Installation.txt](Installation.txt) for details.
-
-## Runtime warning
-
-The bundled Electron runtime is **32.3.3**. Electron 32.x reached end-of-support on **3 March 2025**. This archive should not be promoted as a secure, current public beta until the runtime is upgraded and the Windows workflow is regression-tested.
-
-Official references:
-- [Electron 32 end-of-support notice](https://www.electronjs.org/blog/electron-35-0)
-- [Electron release schedule](https://releases.electronjs.org/schedule)
-- [Electron support policy](https://www.electronjs.org/docs/latest/tutorial/electron-timelines)
-
-## AI is optional
-
-The core rule-based scan can run without a working AI API key. The app-local \`.env\` inside this particular archive contains a placeholder Groq key, not a usable credential. Optional AI assistance will require the user to configure their own provider credential locally.
-
-A populated \`.env\` file is plaintext on disk in this beta. Never commit or upload one. Review [PRIVACY.md](PRIVACY.md) before enabling an external AI provider.
+The old [Beta 1 GitHub release](https://github.com/DEV9873737566/VibeGuard-Checker-Beta/releases/tag/VibeGuard-Checker-Beta1) is retained for historical reference only. Its ZIP is a legacy local-testing workspace snapshot containing captured local metadata and an end-of-support Electron 32.3.3 runtime. **Do not use or redistribute that Beta 1 archive as the current VibeGuard download.** See [ARCHIVE-CONTENTS.md](ARCHIVE-CONTENTS.md).
 
 ## Documentation
 
-- [Installation and beginner guide](Installation.txt)
-- [Archive contents and safety notes](ARCHIVE-CONTENTS.md)
-- [Privacy and data handling](PRIVACY.md)
-- [Known limitations](KNOWN-LIMITATIONS.md)
+- [Beta 4 release notes](BETA4-RELEASE-NOTES.md)
+- [Installation and first scan](Installation.txt)
 - [Release status](RELEASE-STATUS.md)
+- [Known limitations](KNOWN-LIMITATIONS.md)
+- [Privacy and data handling](PRIVACY.md)
 - [Security reporting](SECURITY.md)
-- [Changelog](CHANGELOG.md)
-- [Beta tester feedback guide](BETA-FEEDBACK.md)
-- [SHA-256 checksum](SHA256SUMS.txt)
+- [Beta feedback guide](BETA-FEEDBACK.md)
+- [Beta 4 checksums](BETA4-SHA256SUMS.txt)
+- [Legacy Beta 1 archive contents](ARCHIVE-CONTENTS.md)
 
-## Verification evidence and limits
+## Report a bug or share feedback
 
-The reports included with the archive record:
+Use [GitHub Issues](https://github.com/DEV9873737566/VibeGuard-Checker-Beta/issues/new/choose) for non-sensitive, reproducible reports. Never post API keys, passwords, populated `.env` files, private source code, customer data, personal paths or unredacted scan reports. The website feedback inbox is not live yet.
 
-- Automated test suite: **92 passed, 1 skipped, 0 failed**.
-- TypeScript typecheck and core build: passed.
-- CLI no-AI smoke scan: passed.
-- The setup report records a successful Windows Electron launch/no-AI startup check.
-- A complete manual GUI workflow covering scan, export, restart, and history was not demonstrated in the audit report.
-- Live Groq/API inference was not verified because the configuration contained a placeholder key.
-- No dedicated installer is included or verified.
+## Project boundaries
 
-These results do not remove the Electron end-of-support issue or the privacy concerns caused by the archive's embedded local data.
+- Automated findings can contain false positives and false negatives.
+- A finding is not automatically proof of exploitability.
+- A scan with zero findings is not proof that a project is secure.
+- Optional LLM assistance may send selected finding context to an external provider.
+- Large scans can take time and may hit configured timeouts.
+- Storage migration is not fully atomic in every crash scenario.
+- The binaries are unsigned; code signing remains a release requirement.
 
-## Product limitations
-
-- Automated checks can produce false positives or miss issues.
-- AI-generated explanations can be incomplete or incorrect.
-- A finding is not automatically a confirmed exploitable vulnerability.
-- A scan with zero findings does not prove that a project is secure.
-- VibeGuard is not an antivirus, penetration-testing platform, automatic-remediation system, or guarantee of application security.
-
-## Feedback
-
-For controlled maintainer testing, report reproducible issues through [GitHub Issues](https://github.com/DEV9873737566/VibeGuard-Checker-Beta/issues/new/choose).
-
-Never attach API keys, passwords, populated \`.env\` files, private project archives, customer data, unredacted reports, or screenshots containing personal paths.
-
-**Maintainer note:** this update changes repository documentation only. The existing Beta 1 binary asset and the images in the GitHub Release description have been left untouched.
+VibeGuard should help developers investigate security configuration. It must not be advertised as virus-free, bug-free, certified or guaranteed safe.

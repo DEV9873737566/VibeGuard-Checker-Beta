@@ -1,81 +1,53 @@
-# Privacy and Data Handling — VibeGuard Checker Beta
+# Privacy and Data Handling — VibeGuard Checker Beta 4
 
-Last updated: 5 December 2026
+Last reviewed: 22 December 2026
 
-This document describes the data-handling information currently published for VibeGuard Checker Beta 1. It is a practical beta notice, not a legal privacy guarantee. It is not an independent source-code or network-traffic audit.
+This notice summarises the documented data flows for the VibeGuard Checker 0.1.0-beta.4 desktop application and this GitHub repository. It is a plain-language product notice, not a legal guarantee or an independent network-traffic certification. The website feedback service is not live yet.
 
-## 1. Local rule-based scanning
+## 1. Static-only scanning
 
-The Beta 1 release description states that the core rule-based scanning process operates locally on the selected project.
+The static/rule-based scan path is designed to process supported inputs locally on the user's computer. A provider API key is not required for this scan path.
 
-The local scanning feature is designed to inspect files on the user's computer without requiring an AI API key.
+Local-first does not mean every optional feature is offline. Review the mode selected in the application.
 
-Do not interpret "local-first" as a promise that every optional feature is offline or that no network communication ever occurs.
+## 2. Optional provider-assisted analysis
 
-## 2. Optional AI provider requests
+If the user configures and enables an optional LLM/provider-assisted path, selected finding context may be sent to the external provider selected by the user.
 
-AI assistance is optional. When the user enables and configures an external AI provider, relevant finding context may be sent to that provider for explanation.
+The provider handles that request under its own terms, data practices, retention policy and pricing. The precise content depends on the finding and selected application workflow.
 
-The AI provider receives and processes the request under its own terms, retention practices, and privacy policy. Provider usage may also incur charges or rate limits.
-
-The exact request contents can depend on the finding and application version. Users should not assume that all sensitive content is always recognized or redacted.
-
-Before enabling AI:
+Before enabling a provider:
 - Review the provider's current privacy and data-use terms.
-- Avoid confidential, regulated, customer, or production data in early testing.
-- Use a non-sensitive sample project first.
-- Do not send full project archives to the provider as a substitute for the app's intended AI workflow.
+- Do not use confidential, customer, regulated or production data for initial beta testing.
+- Use a non-sensitive sample first.
+- Do not assume every secret or sensitive value will be detected or redacted.
 
-## 3. API keys and credentials
+## 3. Local data, history and reports
 
-Users must provide and protect their own provider credentials when configuring AI.
-
-- Never post an API key in a public issue, discussion, screenshot, or chat.
-- Never upload a populated .env file.
-- Do not include credentials in a scan report or support attachment.
-- If a credential is exposed, revoke it with the provider and create a replacement.
-
-The app-local .env file stores credentials as plaintext on disk in this beta. Treat it like a password file.
-
-The specific app-local .env included in the retained Beta 1 workspace archive contains a placeholder Groq key rather than a usable credential, based on the archive review. Do not infer from this that future copies of the file are safe to publish.
-
-## 4. Reports and local history
-
-The application provides report-generation and scan-history functionality according to the Beta 1 release description. Reports may contain file paths, finding evidence, and snippets of project content.
+The application stores scan history, settings and generated reports locally according to the configured data location. Reports can include file paths, finding evidence and snippets from scanned files.
 
 Treat reports as potentially sensitive:
-- Review reports before sharing.
-- Redact secrets and private paths.
-- Do not attach an unredacted report to a public issue.
-- Back up reports you need to retain.
+- Review and redact before sharing.
+- Never attach populated `.env` files or credentials to public issues.
+- Do not upload private project archives or customer data.
+- Keep access to local reports limited to people authorised to see them.
 
-Use the application's Reports/open/reveal controls to find the actual storage location. This documentation does not guess a fixed AppData path.
+## 4. Website and GitHub feedback
 
-## 5. Important notice about the currently published ZIP
+The GitHub repository and issue tracker are public. Anything submitted as a GitHub issue or comment may be publicly visible. Do not include personal paths, email addresses, credentials, private source code or unredacted reports.
 
-The existing public Beta 1 release asset is a snapshot of a local testing workspace, not a clean app-only package.
+The separate VibeGuard website feedback service is not deployed yet. If it is later enabled, the live privacy notice must identify the hosting provider, fields collected, retention period, access controls and contact route before submissions are accepted.
 
-The archive review found saved scan-history metadata containing project names, absolute Windows folder paths, timestamps, scan summaries, and report paths. It also contains local Electron app-data/cache, temporary compile-cache files, npm cache, logs, and setup/audit notes with environment paths.
+## 5. Telemetry and network behavior
 
-The app-local .env in that archive contains a placeholder Groq key, not a usable credential. A targeted check did not identify a live API key there; this is not a guarantee that every byte of the archive is free of sensitive information.
+This notice does not make a blanket claim that the application has no network communication. Optional provider-assisted analysis intentionally sends selected context to the configured provider. Review the exact release and provider configuration.
 
-Because the repository and release are public, treat the embedded workspace metadata as disclosed. Do not redistribute the archive or use it where the recorded project names and paths are confidential. The binary asset is being retained unchanged, but that does not make it a clean public distribution.
+## 6. Beta 1 archive notice
 
-See [ARCHIVE-CONTENTS.md](ARCHIVE-CONTENTS.md).
-
-## 6. Telemetry and network behavior
-
-This documentation does not make a blanket claim that the application sends no telemetry or that its only network traffic is AI-provider traffic.
-
-For sensitive environments, test with a non-sensitive project and review the application's documented behavior before wider use.
+The legacy public Beta 1 archive is a captured local-testing workspace and contains historical local scan metadata and development files. It should not be redistributed. See [ARCHIVE-CONTENTS.md](ARCHIVE-CONTENTS.md).
 
 ## 7. User responsibilities
 
-Only scan projects you own or have permission to inspect. Follow your employer's, customer's, or organization's rules for handling source code and security findings.
+Only scan projects you own or are authorised to inspect. Follow your organisation's rules for source code and security findings. Do not submit secrets or confidential data through feedback channels.
 
-## 8. Changes
-
-Data handling may change between beta versions. Review the documentation for the exact release you install.
-
-For privacy-related questions, open a repository issue without including private source code, personal data, or secrets:
-https://github.com/DEV9873737566/VibeGuard-Checker-Beta/issues
+This notice should be reviewed by the publisher and an authorised adult before unrestricted public distribution.

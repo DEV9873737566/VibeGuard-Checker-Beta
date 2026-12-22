@@ -1,36 +1,38 @@
-# Security Policy — VibeGuard Checker Beta
+# Security Policy — VibeGuard Checker
 
 Thank you for helping keep VibeGuard Checker and its users safe.
 
-## Supported version
+## Current release
 
-This repository currently distributes the Beta 1 release. Security fixes and support status for later builds will be announced in their release notes.
+The current frozen release candidate is **VibeGuard Checker 0.1.0-beta.4**.
 
-## Reporting a security vulnerability
+The Windows installer, portable executable and application executable are currently **unsigned**. Controlled beta access only; unrestricted public release is not approved.
 
-Please do not publish exploitable details, real credentials, personal data, or private source code in a public issue.
+## Reporting a vulnerability
 
-If GitHub's private vulnerability reporting is enabled for this repository, use the repository's **Security** tab and choose **Report a vulnerability**.
+Please do not publish exploitable details, real credentials, personal data, private source code or sensitive scan reports in a public issue.
 
-If private reporting is unavailable, first contact the maintainer through the GitHub profile/repository contact route and ask for a private channel. Share only the minimum information needed to establish the issue. Do not publicly post an exploit, target data, or secrets.
+If GitHub private vulnerability reporting is enabled for this repository, use the **Security** tab and choose **Report a vulnerability**.
 
-## What to include
+If private reporting is unavailable, open a minimal public issue asking for a private reporting channel. Do not include reproduction details or proof-of-concept code in that request. The maintainer will coordinate a suitable private contact route.
+
+## What to include in a private report
 
 - A concise description of the suspected vulnerability.
-- The affected VibeGuard version and operating system.
-- Reproduction steps that do not expose real user data.
+- The affected VibeGuard version and Windows version.
+- Safe reproduction steps using a non-sensitive fixture.
 - Expected and actual behavior.
-- Impact and any relevant sanitized logs.
+- Security impact and relevant sanitized logs.
 
 ## What not to include
 
-- API keys, passwords, access tokens, or populated .env files.
-- Real customer data or private project archives.
+- API keys, passwords, access tokens or populated `.env` files.
+- Private repositories, full project archives or customer data.
 - Unredacted scan reports containing secrets.
-- Personal information that is not needed to reproduce the issue.
+- Personal information not required to reproduce the issue.
 
 ## Responsible testing
 
-Only test systems, repositories, and data that you own or are explicitly authorized to assess. Do not use VibeGuard to access data or systems without permission.
+Only test systems, repositories and data that you own or are explicitly authorised to assess. Do not use VibeGuard to access data or systems without permission.
 
-We appreciate responsible, coordinated disclosure and will make a reasonable effort to acknowledge well-documented reports.
+VibeGuard findings are indicators for investigation, not a guarantee of exploitability or proof that a project is secure.
