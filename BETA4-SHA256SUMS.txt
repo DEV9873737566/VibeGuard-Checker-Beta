@@ -1,0 +1,8 @@
+# VibeGuard Checker 0.1.0-beta.4 artifact checksums
+# Values recorded in the 2026-12-22 final release freeze.
+# Binaries are NotSigned. Verify a file against these values before use.
+
+93AAE8D567CFB508BEF96906078BC828A280182B00DE052C43CA87282C361CBE  VibeGuard Checker Setup 0.1.0-beta.4.exe
+29E8D0BC0BE367DD56DEBD3FC15F81E13569E7E741BD7BCCD641089E825E06E3  VibeGuard-Checker-0.1.0-beta.4-Portable.exe
+B087372EA25384E496D36B608B6FA51FF408D58A0DDD4D0622A66269AE16EB3A  VibeGuard Checker.exe (win-unpacked)
+53F7B3FAFF2A25ABFA4AF70E785E0FB9441258676748F3506E098796B89C3EC7  VibeGuard-Checker-Source-0.1.0-beta.4-Final.zip
