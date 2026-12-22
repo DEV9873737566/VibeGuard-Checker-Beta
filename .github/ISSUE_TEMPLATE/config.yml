@@ -1,11 +1,14 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Installation and user guide
-    url: https://github.com/DEV9873737566/VibeGuard-Checker-Beta/blob/main/Installation.txt
-    about: Read the beginner installation and troubleshooting guide first.
+  - name: Beta 4 release status
+    url: https://github.com/DEV9873737566/VibeGuard-Checker-Beta/blob/beta4-public-docs/RELEASE-STATUS.md
+    about: Check the current controlled-beta status and unsigned-binary notice.
+  - name: Beta 4 installation guide
+    url: https://github.com/DEV9873737566/VibeGuard-Checker-Beta/blob/beta4-public-docs/Installation.txt
+    about: Read the current installation and first-scan instructions.
   - name: Privacy and data handling
-    url: https://github.com/DEV9873737566/VibeGuard-Checker-Beta/blob/main/PRIVACY.md
-    about: Review local scanning and optional AI provider data handling.
+    url: https://github.com/DEV9873737566/VibeGuard-Checker-Beta/blob/beta4-public-docs/PRIVACY.md
+    about: Review local scanning and optional provider data handling.
   - name: Known limitations
-    url: https://github.com/DEV9873737566/VibeGuard-Checker-Beta/blob/main/KNOWN-LIMITATIONS.md
-    about: Check current beta limitations before reporting expected behavior.
+    url: https://github.com/DEV9873737566/VibeGuard-Checker-Beta/blob/beta4-public-docs/KNOWN-LIMITATIONS.md
+    about: Check Beta 4 limitations before reporting expected behavior.
