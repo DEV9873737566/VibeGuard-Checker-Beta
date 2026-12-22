@@ -1,6 +1,6 @@
 ---
 name: Bug report
-about: Report a reproducible problem in VibeGuard Checker Beta
+about: Report a reproducible, non-sensitive problem in VibeGuard Checker Beta 4
 title: "[Bug]: "
 labels: bug
 assignees: ""
@@ -8,21 +8,24 @@ assignees: ""
 
 ## Before submitting
 
-- [ ] I checked that this is not already reported.
-- [ ] I removed API keys, passwords, populated .env files, private source code, and other secrets.
-- [ ] I can describe safe steps to reproduce this issue.
+- [ ] I checked for an existing report.
+- [ ] I removed API keys, passwords, populated .env files, private source code and customer data.
+- [ ] I understand that this issue is public.
+- [ ] I can describe safe steps to reproduce the problem.
+- [ ] I did not disable Windows security controls to run the unsigned beta.
 
 ## Application and environment
 
-- VibeGuard version: Beta 1
+- VibeGuard version: 0.1.0-beta.4
 - Windows version/build:
-- Package type (downloaded ZIP / source setup / not sure):
-- AI enabled? (No / Yes / Not sure):
-- AI provider, if relevant (do not include a key):
+- Package type (NSIS installer / single-file portable / folder portable):
+- Installer SHA-256 verified? (Yes / No / Not applicable)
+- AI/provider assistance enabled? (No / Yes / Not sure)
+- Provider name, if relevant (never include a key):
 
 ## What happened?
 
-Describe the problem clearly.
+Describe the issue without including private project names or file paths.
 
 ## Steps to reproduce
 
@@ -38,9 +41,9 @@ What did you expect to happen?
 
 What happened instead?
 
-## Error message
+## Sanitized error message
 
-Paste only sanitized error text. Remove usernames, private paths, tokens, keys, and sensitive project details.
+Remove usernames, private paths, tokens, keys, report contents and sensitive project details.
 
 ## Frequency
 
@@ -51,6 +54,6 @@ Paste only sanitized error text. Remove usernames, private paths, tokens, keys, 
 
 ## Optional supporting material
 
-Screenshots are helpful only after checking that they contain no secrets, private file names, customer data, or personal information.
+Only attach screenshots after checking that they contain no secrets, private file names, customer data or personal information.
 
-Do not attach project archives, populated .env files, API keys, or unredacted reports.
+Do not attach project archives, populated .env files, API keys or unredacted scan reports.
