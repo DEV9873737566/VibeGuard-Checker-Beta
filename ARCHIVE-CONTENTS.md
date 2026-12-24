@@ -1,10 +1,12 @@
 # Beta 1 Archive Contents and Safety Notes
 
-Last reviewed: 5 December 2026
+Last reviewed: 24 December 2026
 
-## Identity of the existing GitHub Release asset
+> **Historical security review:** The user-uploaded Beta 1 workspace ZIP described below was removed from the public GitHub release on 24 December 2026. This document preserves the archive's identity and the reasons for removal; it is not a download or redistribution instruction.
 
-This review is about the already-published Beta 1 asset, not a new release candidate.
+## Identity of the removed GitHub Release asset
+
+This review documents the former Beta 1 user-uploaded asset, not a current release candidate or available download.
 
 - Release: https://github.com/DEV9873737566/VibeGuard-Checker-Beta/releases/tag/VibeGuard-Checker-Beta1
 - Asset filename: \`VibeGuard-Checker-Beta.1.zip\`
