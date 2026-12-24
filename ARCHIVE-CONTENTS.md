@@ -9,27 +9,27 @@ Last reviewed: 24 December 2026
 This review documents the former Beta 1 user-uploaded asset, not a current release candidate or available download.
 
 - Release: https://github.com/DEV9873737566/VibeGuard-Checker-Beta/releases/tag/VibeGuard-Checker-Beta1
-- Asset filename: \`VibeGuard-Checker-Beta.1.zip\`
+- Asset filename: `VibeGuard-Checker-Beta.1.zip`
 - Compressed size: 252,067,469 bytes (about 240.39 MiB)
 - Uncompressed total: 449,986,218 bytes (about 429.14 MiB)
 - ZIP entries: 2,276
-- SHA-256: \`6678d6e23654f2775ae143c047943cfcc236a280f315537bc65d7f1fcef76d2a\`
+- SHA-256: `6678d6e23654f2775ae143c047943cfcc236a280f315537bc65d7f1fcef76d2a`
 
 The archive passed ZIP CRC/integrity testing during review. The digest and size match the existing GitHub Release asset metadata.
 
 ## Top-level layout
 
-The archive contains one top-level directory: \`VibeGuard-Local-Testing/\`.
+The archive contains one top-level directory: `VibeGuard-Local-Testing/`.
 
 | Path | Contents |
 |---|---|
-| \`app/VibeGuard-Checker/\` | Extracted application, bundled dependencies, local configuration/history, generated QA fixtures, and internal reports |
-| \`source/VibeGuard-Checker-Fixed.zip\` | A nested application ZIP, 124,634,179 bytes |
-| \`app-data/\` | 37 files of Electron user-data/cache, about 2.71 MiB |
-| \`temp/\` | 401 temporary Node compile-cache files, about 2.33 MiB |
-| \`npm-cache/\` | 12 npm cache files |
-| \`logs/\` | 2 launch log files |
-| \`setup-report.md\` | D-drive setup notes containing machine-specific environment paths |
+| `app/VibeGuard-Checker/` | Extracted application, bundled dependencies, local configuration/history, generated QA fixtures, and internal reports |
+| `source/VibeGuard-Checker-Fixed.zip` | A nested application ZIP, 124,634,179 bytes |
+| `app-data/` | 37 files of Electron user-data/cache, about 2.71 MiB |
+| `temp/` | 401 temporary Node compile-cache files, about 2.33 MiB |
+| `npm-cache/` | 12 npm cache files |
+| `logs/` | 2 launch log files |
+| `setup-report.md` | D-drive setup notes containing machine-specific environment paths |
 
 The nested ZIP contains 1,330 files under its app folder. The extracted app folder has additional files generated or added in the testing workspace, including local configuration, saved history, QA fixtures, and internal documentation.
 
@@ -43,16 +43,16 @@ The extracted app package reports:
 - Node engine: >=18
 - Electron dependency range: ^32.3.3
 - Installed Electron: 32.3.3
-- Start script: \`electron .\`
-- App folder: \`VibeGuard-Local-Testing/app/VibeGuard-Checker/\`
+- Start script: `electron .`
+- App folder: `VibeGuard-Local-Testing/app/VibeGuard-Checker/`
 
-The app folder includes \`node_modules\`. There is no \`Launch VibeGuard Checker.bat\` in this archive and no dedicated installer.
+The app folder includes `node_modules`. There is no `Launch VibeGuard Checker.bat` in this archive and no dedicated installer.
 
 ## Captured local data
 
-The archive includes an app-local \`.env\`. The Groq key entry in that file is a placeholder; the other provider-key entries reviewed were empty. A targeted credential-pattern check did not identify a usable API key in that app-local configuration. This is not a guarantee that every byte of the archive is free from sensitive information.
+The archive includes an app-local `.env`. The Groq key entry in that file is a placeholder; the other provider-key entries reviewed were empty. A targeted credential-pattern check did not identify a usable API key in that app-local configuration. This is not a guarantee that every byte of the archive is free from sensitive information.
 
-The archive also includes \`.vibeguard-data/history.json\` with five prior scan records. These records include:
+The archive also includes `.vibeguard-data/history.json` with five prior scan records. These records include:
 - Project names.
 - Absolute Windows project folder paths.
 - Scan timestamps.
