@@ -78,8 +78,10 @@ The archive and its internal reports were reviewed. The archived test report rec
 
 The setup report records a successful Windows Electron launch and no-AI startup. The separate audit report does not establish a complete manual GUI click-through of all scan/report/history workflows. No live Groq/API request was made with a valid key. No installer is included.
 
-## Maintainer decision for this update
+## Maintainer decision and removal record
 
-The existing GitHub Release binary has been left unchanged, as requested. No new candidate asset has been uploaded and no binary asset has been deleted.
+On 24 December 2026, the user-uploaded `VibeGuard-Checker-Beta.1.zip` asset was removed from the Beta 1 GitHub release. The release and `VibeGuard-Checker-Beta1` tag were preserved as historical records. The three old screenshot embeds were also removed from the release description, which now labels Beta 1 as deprecated and points visitors to current repository information. No replacement archive, desktop application source, screenshot or executable was uploaded.
 
-Because the current public asset includes captured local workspace metadata and uses an end-of-support Electron runtime, it is not recommended for general redistribution. A future public release should be built from a clean app-only package after removing captured history, caches, logs, temporary files, local configuration, and internal reports, and after upgrading and testing Electron.
+GitHub still displays its automatically generated source archives for the tag. A check of the tag's Git tree at commit `df8f43b739196823885d304816ee440ee7ab0ea9` found only one file, `README.md` (127 bytes); it contains no desktop application source tree. These generated repository snapshots are distinct from the removed 252 MB workspace asset.
+
+Because the removed archive included captured local workspace metadata and an end-of-support Electron runtime, it must not be redistributed. Any future public application package must be built separately from a clean, verified app-only release candidate, with supported dependencies and a new release verification.
