@@ -60,7 +60,7 @@ These are release-specific test results, not a security certification. See the d
 
 **Public download is currently closed.** The Beta 4 installer is unsigned, so Windows may display an unknown-publisher / SmartScreen warning. A matching SHA-256 confirms that a downloaded file matches the published release record; it does not prove that software is malware-free or bug-free.
 
-The old [Beta 1 GitHub release](https://github.com/DEV9873737566/VibeGuard-Checker-Beta/releases/tag/VibeGuard-Checker-Beta1) is retained for historical reference only. Its ZIP is a legacy local-testing workspace snapshot containing captured local metadata and an end-of-support Electron 32.3.3 runtime. **Do not use or redistribute that Beta 1 archive as the current VibeGuard download.** See [ARCHIVE-CONTENTS.md](ARCHIVE-CONTENTS.md).
+The [Beta 1 GitHub release](https://github.com/DEV9873737566/VibeGuard-Checker-Beta/releases/tag/VibeGuard-Checker-Beta1) is retained as a historical record only. Its legacy user-uploaded workspace ZIP has been removed from public downloads because it contained captured local workspace metadata and an end-of-support Electron 32.3.3 runtime. **Do not use or redistribute copies of that legacy workspace archive.** GitHub may still show automatically generated source archives for the tag; those are repository snapshots, not the removed desktop application package. The Beta 1 tag's repository tree contains only a README file, not the VibeGuard desktop application source. See [ARCHIVE-CONTENTS.md](ARCHIVE-CONTENTS.md).
 
 ## Documentation
 
