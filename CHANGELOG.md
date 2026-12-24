@@ -2,6 +2,14 @@
 
 All notable repository, documentation and release-record changes are documented here.
 
+## 2026-12-24 — Beta 1 legacy asset removal
+
+- Removed the user-uploaded `VibeGuard-Checker-Beta.1.zip` legacy workspace snapshot from the public Beta 1 release because it contained captured local metadata, caches, temporary files and an end-of-support Electron runtime.
+- Preserved the Beta 1 release and tag as historical records; removed the three outdated screenshot embeds from the release description and replaced the description with a deprecated/historical notice.
+- Verified the Beta 1 tag's Git tree contains only `README.md`, not the VibeGuard desktop application source. GitHub's automatically generated source archives remain as repository snapshots and are not the removed workspace ZIP.
+- Updated README, release status and archive safety documentation to reflect the removal.
+- No replacement archive, desktop application source, screenshot or unsigned executable was uploaded.
+
 ## 2026-12-22 — Beta 4 controlled-beta documentation
 
 - Updated the repository landing page and documentation to identify VibeGuard Checker 0.1.0-beta.4 as the current frozen controlled-beta build.
