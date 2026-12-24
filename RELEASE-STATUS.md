@@ -42,9 +42,11 @@ Controlled beta distribution is ready for selected testers using the exact insta
 
 **Not ready.** A publisher-owned code-signing certificate and signed, timestamped binaries are still required. After signing, calculate new SHA-256 values, verify Authenticode and RFC 3161 timestamping, and repeat the release freeze checks. The unsigned hashes above must not be reused for a signed binary.
 
-## Legacy Beta 1 release
+## Historical Beta 1 release
 
-The old [Beta 1 release](https://github.com/DEV9873737566/VibeGuard-Checker-Beta/releases/tag/VibeGuard-Checker-Beta1) remains unchanged for historical reference. Its public ZIP is a local-testing workspace snapshot containing captured local metadata and Electron 32.3.3, which is end-of-support. It is **not** the current download and should not be redistributed to testers.
+The [Beta 1 release](https://github.com/DEV9873737566/VibeGuard-Checker-Beta/releases/tag/VibeGuard-Checker-Beta1) and tag are retained as historical records. On 24 December 2026, the user-uploaded `VibeGuard-Checker-Beta.1.zip` workspace snapshot (252,067,469 bytes; SHA-256 `6678d6e23654f2775ae143c047943cfcc236a280f315537bc65d7f1fcef76d2a`) was removed from the release's public assets. It contained captured local metadata and an end-of-support Electron 32.3.3 runtime and must not be redistributed.
+
+GitHub continues to display automatically generated `Source code (zip)` and `Source code (tar.gz)` archives for the tag. These are generated from the Git tree and are not the removed user-uploaded workspace ZIP. The Beta 1 tag's tree contains only `README.md`; it does not contain the VibeGuard desktop application source. Beta 1 is not the current download.
 
 ## Before any public launch
 
